@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PDF Editor</title>
+    <link rel="stylesheet" href="/static/styles.css?v=8">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <h1>PDF Editor</h1>
+          <p>All pages are shown as image cards. Drag the images to reorder, remove, or restore pages.</p>
+        </div>
+        <div class="topbar-actions">
+          <input id="outputNameInput" class="filename-input" type="text" value="edited.pdf" aria-label="Output file name">
+          <button id="undoButton" class="secondary" type="button" disabled>Undo</button>
+          <button id="redoButton" class="secondary" type="button" disabled>Redo</button>
+          <button id="resetButton" class="secondary" type="button" disabled>Reset</button>
+          <button id="exportButton" class="primary" type="button" disabled>Export PDF</button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel side-panel">
+          <label id="uploadBox" class="upload-box" for="fileInput">
+            <span class="upload-title">Drop PDFs here</span>
+            <span class="upload-copy">or click to choose multiple PDF files</span>
+            <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple>
+          </label>
+
+          <div class="panel-section">
+            <h2>Loaded PDFs</h2>
+            <ul id="fileList" class="file-list"></ul>
+          </div>
+
+          <div class="panel-section status-section">
+            <h2>Status</h2>
+            <p id="statusText">Choose or drop PDF files to start.</p>
+            <a id="downloadLink" class="download-link" href="#" hidden>Download</a>
+          </div>
+        </aside>
+
+        <section class="panel editor-panel">
+          <div class="editor-head">
+            <div>
+              <h2>Pages</h2>
+              <p id="pageCountText">0 pages in export</p>
+            </div>
+            <div class="edit-actions">
+              <div class="selection-actions">
+                <button id="moveUpButton" class="secondary" type="button" disabled>Up</button>
+                <button id="moveDownButton" class="secondary" type="button" disabled>Down</button>
+                <button id="rotateLeftButton" class="secondary" type="button" disabled>Rotate L</button>
+                <button id="rotateRightButton" class="secondary" type="button" disabled>Rotate R</button>
+                <button id="toggleShelfButton" class="secondary danger" type="button" disabled>Remove</button>
+              </div>
+              <div class="bulk-actions">
+                <button id="rotateAllLeftButton" class="secondary" type="button" disabled>All L</button>
+                <button id="rotateAllRightButton" class="secondary" type="button" disabled>All R</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-zones">
+            <section id="outputZone" class="page-zone output-zone">
+              <div class="zone-head">
+                <h3>Export pages</h3>
+                <p>Drop images here to include them.</p>
+              </div>
+              <ol id="pageList" class="page-list"></ol>
+            </section>
+
+            <section id="shelfZone" class="page-zone shelf-zone">
+              <div class="zone-head">
+                <h3>Removed pages</h3>
+                <p id="shelfCountText">0 pages outside export</p>
+              </div>
+              <ol id="shelfList" class="page-list shelf-list"></ol>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="pageTemplate">
+      <li class="page-card" draggable="true">
+        <div class="thumb-frame">
+          <img class="page-thumb" alt="">
+          <span class="page-badge"></span>
+        </div>
+      </li>
+    </template>
+
+    <script src="/static/app.js?v=8"></script>
+  </body>
+</html>
